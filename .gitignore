@@ -1,0 +1,32 @@
+# Dependencies & build
+node_modules/
+dist/
+build/
+.vite/
+
+# Runtime state & secrets
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.db
+.superagent/
+data/
+inbox/
+logs/
+*.log
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python / misc caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
