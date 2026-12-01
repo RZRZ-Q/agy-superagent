@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-superagent",
+  "displayName": "SuperAgent",
+  "version": "0.1.0",
+  "description": "Native Antigravity 2.0 Personal Super-Agent plugin with attention-first Feishu/Lark bidirectional control, live desktop session attach, and zero-prompt media handoff.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "RZRZ-Q",
+    "url": "https://github.com/RZRZ-Q"
+  },
+  "homepage": "https://github.com/RZRZ-Q/agy-superagent",
+  "repository": "https://github.com/RZRZ-Q/agy-superagent",
+  "suggestedPrompts": [
+    "Open the SuperAgent panel to connect Feishu and bind my active session",
+    "Check my SuperAgent Feishu connection and callback configuration",
+    "Review my active desktop sessions and attach one for mobile handoff"
+  ]
+}

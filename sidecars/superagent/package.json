@@ -1,0 +1,6 @@
+{
+  "name": "agy-superagent-sidecar",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Native Antigravity 2.0 Personal Super-Agent Sidecar server (zero third-party runtime dependencies)"
+}

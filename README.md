@@ -3,7 +3,7 @@
 > **Google Antigravity 2.0 原生 Personal Super-Agent（个人超级智能体）插件**  
 > 融合 DeepSeek Superagent 的 **Router + Worker / 注意力守恒** 范式、OpenAI Dots 的 **常驻个人总管 + 跨项目记忆** 理念，以及 Antigravity 2.0 的 **原生 Sidecar + ConversationService + Hooks** 能力，通过飞书 / Lark 随时随地驱动本机真实开发会话。
 
-![Status](https://img.shields.io/badge/status-RFC%20v0.2%20Approved-success)
+![Status](https://img.shields.io/badge/status-Phase%201%20MVP%20Ready-success)
 ![Runtime](https://img.shields.io/badge/runtime-Antigravity%202.0%20Native%20Plugin-111827)
 ![IM](https://img.shields.io/badge/IM-Feishu%20%2F%20Lark%20(lark--cli%20first)-00D6B9)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -30,12 +30,29 @@
 
 ---
 
+## 快速安装与验证
+
+```bash
+# 1. 软链安装至 Antigravity 插件目录
+ln -sfn "$(pwd)" ~/.gemini/config/plugins/agy-superagent
+
+# 2. 运行全量契约与端到端冒烟测试（零外部副作用）
+node test/smoke.mjs
+```
+
+安装后在 Antigravity 侧边栏打开 **SuperAgent** 面板：
+1. 若本机 `lark-cli auth status` 已就绪，面板顶部会自动识别本人飞书账号并提供 **「一键设为唯一 Owner 并启动」**；
+2. 点击右上角 `⚙️` 进入设置与诊断抽屉，可发送 **飞书自检卡**、管理默认项目与编辑 `PROFILE.md`。
+
+---
+
 ## 当前进度
 
 - [x] 生态调研、竞品源码拆解与底层官方契约核验（Antigravity `ConversationService` / `agentapi` / `Hooks` / `transcript.jsonl` + `lark-cli` Event/Card Schema）
-- [x] RFC-0001 完整架构设计与竞品分析文档落盘
-- [x] RFC 评审修订（`v0.2`：修复卡片更新 API、非工作区附件死锁、Hook 鉴权发现、子任务假完成等 9 项问题，并锁定全部默认决策）
-- [ ] Milestone 0：技术验证原型（Spike）与 Phase 1 MVP 开发
+- [x] RFC-0001 完整架构设计与竞品分析文档落盘（`v0.2` 定稿）
+- [x] Milestone 0：本机 `lark-cli` 双流握手与 `ConversationService` / `transcript.jsonl` 链路实测验证
+- [x] Phase 1 MVP：插件清单与跨 `cwd` 安全 Hook、`lark-cli` + Card 2.0 通道、Antigravity 原生执行层与 `byteOffset` 增量解析、窄栏单屏 Attention Panel UI 与 `test/smoke.mjs` 自动化冒烟测试
+- [ ] Phase 2：Smart Path Flash 分诊、`off/observe/auto` 定时 Routines、Opt-in `PreToolUse` 远程审批与 `@larksuiteoapi/node-sdk` 通用飞书适配器
 
 ---
 

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SuperAgent</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Compact Sticky Top Bar -->
+    <header class="topbar">
+      <button id="btn-status-pill" class="status-pill" type="button" title="查看通道与诊断设置">
+        <span id="status-dot" class="dot neutral"></span>
+        <span id="status-label" class="status-label">初始化中…</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="btn-refresh" class="icon-btn" type="button" title="刷新会话状态" aria-label="刷新">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" type="button" title="设置与自检" aria-label="设置与自检">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Single-Screen Main Scroll View -->
+    <main class="main-scroll">
+      <!-- Zero-Config Owner Quick-Confirm Banner (only shown before first setup) -->
+      <section id="owner-banner" class="banner-card hidden">
+        <div class="banner-title">发现已登录飞书账号</div>
+        <div id="owner-banner-desc" class="banner-desc"></div>
+        <button id="btn-confirm-owner" class="btn primary full" type="button">
+          一键设为唯一 Owner 并启动
+        </button>
+      </section>
+
+      <!-- Active P2P Default Route Indicator -->
+      <div id="active-route-bar" class="route-bar">
+        <span class="route-key">飞书直发</span>
+        <span id="active-route-val" class="route-val">自动新建托管任务</span>
+      </div>
+
+      <!-- Pinned Attention Inbox (0 height when empty) -->
+      <section id="inbox-section" class="section hidden">
+        <div class="section-head">
+          <span class="section-title accent">需要你处理</span>
+          <span id="inbox-count" class="count-badge warn">0</span>
+        </div>
+        <div id="inbox-list" class="card-list"></div>
+      </section>
+
+      <!-- Synced Feishu Tickets -->
+      <section id="tickets-section" class="section hidden">
+        <div class="section-head">
+          <span class="section-title">飞书已绑定会话</span>
+          <span id="tickets-count" class="count-badge">0</span>
+        </div>
+        <div id="tickets-list" class="card-list"></div>
+      </section>
+
+      <!-- Recent Antigravity Desktop Sessions -->
+      <section id="desktop-section" class="section">
+        <div class="section-head">
+          <span class="section-title">桌面近期会话</span>
+          <span id="desktop-count" class="count-badge">0</span>
+        </div>
+        <div id="desktop-list" class="card-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-Over Settings & Diagnostics Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="settings-drawer" class="drawer hidden" aria-label="设置与自检">
+    <header class="drawer-head">
+      <span class="drawer-title">设置与诊断</span>
+      <button id="btn-close-drawer" class="icon-btn" type="button" aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="drawer-body">
+      <!-- 1. Channel & Owner -->
+      <div class="panel-group">
+        <div class="group-title">飞书通道 &amp; Owner 白名单</div>
+        <div class="kv-row">
+          <span class="kv-k">lark-cli</span>
+          <span id="diag-bin" class="kv-v mono">-</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-k">Bot 认证</span>
+          <span id="diag-bot" class="kv-v">-</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-k">消息流</span>
+          <span id="diag-msg-stream" class="kv-v">-</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-k">卡片回调</span>
+          <span id="diag-card-stream" class="kv-v">-</span>
+        </div>
+
+        <div id="callback-guide" class="notice-box hidden">
+          <div class="notice-title">卡片按钮回调尚未开启（文本指令已可用）</div>
+          <div class="notice-text">
+            当前可在飞书直接发 <code>/sessions</code>、<code>/attach 1</code>、<code>/detach</code>、<code>/new</code>、<code>/status</code>。<br>
+            如需点击卡片按钮：飞书开放平台 → 应用 → 事件与回调 → 回调配置 → 开启 <code>card.action.trigger</code>（长连接模式）。
+          </div>
+          <div id="callback-hint-wrap" class="hint-wrap hidden">
+            <input id="callback-hint-url" class="input mono sm" type="text" readonly>
+            <button id="btn-copy-hint" class="btn xs" type="button">复制链接</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="input-owners">允许的 Owner open_id（逗号分隔，仅限 P2P 私聊）</label>
+        <input id="input-owners" class="input mono" type="text" placeholder="ou_...">
+
+        <div class="toggle-row">
+          <label class="checkbox-label">
+            <input id="chk-enabled" type="checkbox">
+            <span>启用飞书监听</span>
+          </label>
+          <button id="btn-reconnect" class="btn xs" type="button">重连通道</button>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-selftest" class="btn primary sm" type="button">发送飞书自检卡</button>
+          <span id="selftest-status" class="selftest-status"></span>
+        </div>
+      </div>
+
+      <!-- 2. Defaults -->
+      <div class="panel-group">
+        <div class="group-title">默认托管参数</div>
+        <label class="field-label" for="select-project">默认项目 (Project ID)</label>
+        <select id="select-project" class="input"></select>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="select-model">默认模型</label>
+            <select id="select-model" class="input">
+              <option value="pro">pro</option>
+              <option value="flash">flash</option>
+              <option value="flash_lite">flash_lite</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="input-max-workers">最大并发 Worker</label>
+            <input id="input-max-workers" class="input" type="number" min="1" max="8" value="3">
+          </div>
+        </div>
+
+        <label class="field-label" for="input-lark-bin">自定义 lark-cli 路径（留空自动探测）</label>
+        <input id="input-lark-bin" class="input mono" type="text" placeholder="/opt/homebrew/bin/lark-cli">
+
+        <button id="btn-save-config" class="btn primary full sm" type="button">保存配置</button>
+      </div>
+
+      <!-- 3. PROFILE.md -->
+      <div class="panel-group">
+        <div class="group-title">PROFILE.md（个人偏好 &amp; 项目别名）</div>
+        <textarea id="input-profile" class="textarea mono" rows="7" spellcheck="false"></textarea>
+        <button id="btn-save-profile" class="btn sm full" type="button">保存 PROFILE.md</button>
+      </div>
+
+      <!-- 4. Recent Audit -->
+      <details id="audit-details" class="panel-group">
+        <summary class="group-title clickable">近期审计日志 (audit.jsonl)</summary>
+        <div id="audit-list" class="audit-list">展开加载…</div>
+      </details>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "agy-superagent-lifecycle": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node -e \"var f=require('fs'),p=require('path'),o=require('os'),u=require('url'),e=process.env,r='';process.stdin.setEncoding('utf8');process.stdin.on('data',function(c){r+=c});process.stdin.on('end',function(){for(var d of[e.PLUGIN_ROOT,e.AGY_PLUGIN_ROOT,'.',p.join(o.homedir(),'.gemini','config','plugins','agy-superagent')]){if(d){var s=p.resolve(d,'hooks','record-lifecycle.mjs');if(f.existsSync(s)){globalThis.__SUPERAGENT_HOOK_RAW=r;import(u.pathToFileURL(s).href).catch(function(){process.stdout.write('{}\\n')});return;}}}process.stdout.write('{}\\n');});\"",
+        "timeout": 2
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node -e \"var f=require('fs'),p=require('path'),o=require('os'),u=require('url'),e=process.env,r='';process.stdin.setEncoding('utf8');process.stdin.on('data',function(c){r+=c});process.stdin.on('end',function(){for(var d of[e.PLUGIN_ROOT,e.AGY_PLUGIN_ROOT,'.',p.join(o.homedir(),'.gemini','config','plugins','agy-superagent')]){if(d){var s=p.resolve(d,'hooks','record-lifecycle.mjs');if(f.existsSync(s)){globalThis.__SUPERAGENT_HOOK_RAW=r;import(u.pathToFileURL(s).href).catch(function(){process.stdout.write('{}\\n')});return;}}}process.stdout.write('{}\\n');});\"",
+        "timeout": 2
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"var f=require('fs'),p=require('path'),o=require('os'),u=require('url'),e=process.env,r='';process.stdin.setEncoding('utf8');process.stdin.on('data',function(c){r+=c});process.stdin.on('end',function(){for(var d of[e.PLUGIN_ROOT,e.AGY_PLUGIN_ROOT,'.',p.join(o.homedir(),'.gemini','config','plugins','agy-superagent')]){if(d){var s=p.resolve(d,'hooks','record-lifecycle.mjs');if(f.existsSync(s)){globalThis.__SUPERAGENT_HOOK_RAW=r;import(u.pathToFileURL(s).href).catch(function(){process.stdout.write('{}\\n')});return;}}}process.stdout.write('{}\\n');});\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node -e \"var f=require('fs'),p=require('path'),o=require('os'),u=require('url'),e=process.env,r='';process.stdin.setEncoding('utf8');process.stdin.on('data',function(c){r+=c});process.stdin.on('end',function(){for(var d of[e.PLUGIN_ROOT,e.AGY_PLUGIN_ROOT,'.',p.join(o.homedir(),'.gemini','config','plugins','agy-superagent')]){if(d){var s=p.resolve(d,'hooks','record-lifecycle.mjs');if(f.existsSync(s)){globalThis.__SUPERAGENT_HOOK_RAW=r;import(u.pathToFileURL(s).href).catch(function(){process.stdout.write('{}\\n')});return;}}}process.stdout.write('{}\\n');});\"",
+        "timeout": 2
+      }
+    ]
+  }
+}
